@@ -68,7 +68,7 @@ Weather Data: Third-party weather API integration
              │      Interface        │
              └────────────────────────┘
 
-🎯 Expected Outcomes
+Expected Outcomes
 
 Improved crop yield through timely, data-driven recommendations
 Reduced resource wastage (water, fertilizer, pesticides)
@@ -77,7 +77,7 @@ Early detection and prevention of disease/pest outbreaks
 Model performance evaluated via accuracy, precision, recall, and F1-score
 Positive real-world usability and farmer satisfaction
 
-📚 References
+References
 
 R. Chin, C. Catal, and A. Kassahun, "Plant Disease Detection Using Drones in Precision Agriculture," Precision Agriculture, vol. 24, no. 6, pp. 1663–1682, 2023.
 M. Jung et al., "Construction of Deep Learning-Based Disease Detection Model in Plants," Scientific Reports, vol. 13, Article 8901, 2023.
@@ -85,6 +85,4 @@ M. Francisco, F. Ribeiro, J. Metrôlho, and R. Dionísio, "Algorithms and Models
 M. Shoaib et al., "An Advanced Deep Learning Models-Based Plant Disease Detection: A Review of Recent Research," Frontiers in Plant Science, vol. 14, 2023.
 J. Omara et al., "A Field-Based Recommender System for Crop Disease Detection Using Machine Learning," Frontiers in Artificial Intelligence, vol. 6, 2023.
 
-🙏 Acknowledgements
 
-This project aligns with the objectives of Precision Agriculture and Agriculture 4.0, building on prior research in AI-driven crop monitoring, irrigation optimization, and disease detection to advance sustainable, technology-enabled farming.
