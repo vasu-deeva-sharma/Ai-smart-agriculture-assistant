@@ -85,4 +85,19 @@ M. Francisco, F. Ribeiro, J. Metrôlho, and R. Dionísio, "Algorithms and Models
 M. Shoaib et al., "An Advanced Deep Learning Models-Based Plant Disease Detection: A Review of Recent Research," Frontiers in Plant Science, vol. 14, 2023.
 J. Omara et al., "A Field-Based Recommender System for Crop Disease Detection Using Machine Learning," Frontiers in Artificial Intelligence, vol. 6, 2023.
 
+## Working prototype: Fieldwise
+
+The repository now includes a small, dependency-free browser prototype for one part of the proposed assistant: a farmer-facing field dashboard with an interactive irrigation planner. It uses editable sample readings for soil moisture, rain chance, air temperature, and plot area. The rule-based suggestion updates when the farmer submits the form.
+
+### Run locally
+
+Open `index.html` in a browser. No build step, API key, or package install is needed.
+
+### Current scope
+
+- Responsive dashboard layout with sample crop and field readings.
+- Irrigation planning demo that accounts for soil moisture, rain chance, temperature, and plot area.
+- A first-pass farmer workflow to make the broader project idea tangible.
+
+This prototype does not connect to sensors, weather services, a trained ML model, or an LLM. Its thresholds and water estimates are illustrative UI logic only, not validated agronomic recommendations. The next step is to agree on a target crop, region, trusted agronomic guidance, and data sources before treating recommendations as real advice.
 
