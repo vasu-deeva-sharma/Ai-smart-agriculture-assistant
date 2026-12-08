@@ -101,3 +101,9 @@ Open `index.html` in a browser. No build step, API key, or package install is ne
 
 This prototype does not connect to sensors, weather services, a trained ML model, or an LLM. Its thresholds and water estimates are illustrative UI logic only, not validated agronomic recommendations. The next step is to agree on a target crop, region, trusted agronomic guidance, and data sources before treating recommendations as real advice.
 
+## Research thread: calibrated vision-to-advice gate
+
+The Review 2 research direction is narrower than the full platform: test whether temperature-scaled classifier confidence can stop uncertain leaf-disease predictions from being passed to a retrieval-augmented advisor. The dependency-free Python prototype in [`research/calibrated_gate.py`](research/calibrated_gate.py) fits a temperature from labeled calibration logits and either returns the predicted class or abstains with the top two candidates. It does not load a model, images, or datasets.
+
+Run its unit checks with `python -m unittest discover -s tests -v`. They use synthetic inputs to check the calibration and gate logic; they are not model results. Before a dataset experiment, confirm and commit the dated prediction and lock disjoint calibration and test splits. The research scope and remaining work are in [`docs/research-thread.md`](docs/research-thread.md).
+
