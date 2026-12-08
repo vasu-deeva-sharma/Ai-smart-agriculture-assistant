@@ -13,6 +13,8 @@ The project abstract describes an integrated farmer assistant: disease detection
 
 Temperature scaling preserves the top class for positive temperatures. The implementation accepts logits, so it can later be used with either floating-point or quantized model outputs. It has no third-party runtime dependencies. Unit tests use synthetic logits only.
 
+`python -m app.server` serves the Fieldwise dashboard on loopback and exposes this gate at `POST /api/v1/gate`. The route accepts JSON logits, temperature, and threshold, validates the request, and never reads repository files outside the public dashboard assets. `GET /api/v1/health` reports that model inference is not configured.
+
 ## Not established
 
 - No disease model, PlantVillage/PlantDoc loader, label map, calibration indices, or RAG advisor is in this repository yet.

@@ -107,3 +107,13 @@ The Review 2 research direction is narrower than the full platform: test whether
 
 Run its unit checks with `python -m unittest discover -s tests -v`. They use synthetic inputs to check the calibration and gate logic; they are not model results. Before a dataset experiment, confirm and commit the dated prediction and lock disjoint calibration and test splits. The research scope and remaining work are in [`docs/research-thread.md`](docs/research-thread.md).
 
+### Run the local application
+
+Use Python 3.9 or newer; the app server and gate use only the standard library.
+
+```bash
+python -m app.server
+```
+
+Open `http://127.0.0.1:8000`. The server exposes `GET /api/v1/health` and `POST /api/v1/gate`. The gate accepts JSON containing a one-dimensional `logits` array, a positive `temperature`, and a `threshold` from 0 to 1. It returns an `advise` decision with a class index or an `ask` decision with the top two indices. The dashboard is served locally; a disease model and image-upload flow are not connected yet.
+
