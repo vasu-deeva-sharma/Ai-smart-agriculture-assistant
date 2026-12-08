@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ec">
+  <meta name="description" content="A farmer-first smart agriculture assistant prototype for field monitoring and irrigation planning.">
+  <title>Fieldwise — Smart Agriculture Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Fieldwise home"><span class="brand-mark" aria-hidden="true">✳</span> fieldwise</a>
+    <div class="top-meta"><span class="live-dot"></span> FIELD DEMO <span class="divider">/</span> <span id="today"></span></div>
+    <span class="avatar" aria-label="Farmer profile">A</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR FARM, AT A GLANCE</p><h1>Good morning, Anika <span aria-hidden="true">🌿</span></h1><p class="subhead">A little more clarity for every growing season.</p></div>
+      <span class="location">⌖ &nbsp;Demo farm</span>
+    </section>
+    <section class="metrics" aria-label="Field snapshot">
+      <article class="metric-card soil-card"><div class="metric-head"><span>Soil moisture</span><span class="metric-icon">◉</span></div><strong><span id="moisture-value">28</span><small>%</small></strong><div class="meter"><span id="moisture-meter"></span></div><p id="moisture-caption">Below your target range</p></article>
+      <article class="metric-card"><div class="metric-head"><span>Air temperature</span><span class="metric-icon">☼</span></div><strong><span id="temperature-value">29</span><small>°C</small></strong><p class="metric-note">Warm conditions today</p></article>
+      <article class="metric-card"><div class="metric-head"><span>Rain chance</span><span class="metric-icon">⌁</span></div><strong><span id="rain-value">20</span><small>%</small></strong><p class="metric-note">Next 24 hours</p></article>
+      <article class="metric-card crop-card"><div class="metric-head"><span>Growing now</span><span class="metric-icon">↗</span></div><strong class="crop-name">Tomato</strong><p class="metric-note">Vegetative stage · Plot A</p></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel irrigation-panel">
+        <div class="panel-title"><div><p class="eyebrow">SMART IRRIGATION</p><h2>Plan your next watering</h2></div><span class="tag"><span class="live-dot"></span> DEMO DATA</span></div>
+        <p class="panel-copy">Adjust the readings to see how soil moisture and expected rain change the suggestion.</p>
+        <form id="planner">
+          <label class="range-label" for="moisture">Soil moisture <output id="moisture-output" for="moisture">28%</output></label>
+          <input id="moisture" name="moisture" type="range" min="0" max="100" value="28">
+          <div class="range-ends"><span>Dry</span><span>Well watered</span></div>
+          <div class="input-row">
+            <label for="rain">Rain chance <span class="unit">next 24 hours</span><div class="number-input"><input id="rain" name="rain" type="number" min="0" max="100" value="20" required><span>%</span></div></label>
+            <label for="temperature">Temperature <span class="unit">air</span><div class="number-input"><input id="temperature" name="temperature" type="number" min="-10" max="60" value="29" required><span>°C</span></div></label>
+          </div>
+          <label for="area">Plot area <span class="unit">hectares</span><div class="number-input"><input id="area" name="area" type="number" min="0.01" max="10000" step="0.1" value="0.5" required><span>ha</span></div></label>
+          <button class="submit-button" type="submit">Update plan <span aria-hidden="true">→</span></button>
+        </form>
+      </article>
+      <article class="panel recommendation" aria-live="polite">
+        <div class="recommendation-top"><span class="water-icon" aria-hidden="true">↟</span><span class="tag green-tag">FIELD SUGGESTION</span></div>
+        <p class="eyebrow">YOUR IRRIGATION PLAN</p><h2 id="plan-title">Water today</h2>
+        <p id="plan-copy" class="plan-copy">Soil is on the dry side and little rain is expected. Consider a light watering, then check the soil again.</p>
+        <div class="water-amount"><strong id="water-mm">14</strong><span>mm<br>estimated</span><i></i><strong id="water-litres">70</strong><span>kL<br>for this plot</span></div>
+        <div class="plan-divider"></div><div class="plan-foot"><span>Suggested timing</span><strong id="plan-timing">Early morning</strong></div>
+        <p class="disclaimer">Planning demo only. Check your soil and local conditions before irrigating.</p>
+      </article>
+    </section>
+    <section class="bottom-grid">
+      <article class="panel crop-panel"><div class="panel-title"><div><p class="eyebrow">CROP CHECK-IN</p><h2>Tomato · Vegetative stage</h2></div><span class="crop-emoji" aria-hidden="true">🍅</span></div><p class="panel-copy">Steady moisture supports healthy leaf growth. Check the soil around the root zone before watering.</p><div class="stage-track"><span class="stage active">Sowing</span><span class="stage active">Growing</span><span class="stage">Flowering</span><span class="stage">Harvest</span></div></article>
+      <article class="panel insight-panel"><p class="eyebrow">A SMALL REMINDER</p><h2>Water the roots, not the leaves.</h2><p class="panel-copy">Early watering gives plants time to absorb moisture before the warmest part of the day.</p><span class="leaf-art" aria-hidden="true">✳</span></article>
+    </section>
+    <footer>FIELDWISE <span>·</span> AN AGRICULTURE ASSISTANT PROTOTYPE <span class="footer-note">Sample readings · No live sensors or forecast connected</span></footer>
+  </main>
+</body>
+</html>
